@@ -10,7 +10,7 @@
 | 가나가와 앞바다의 파도 | 가쓰시카 호쿠사이, 1831년경 |
 
 - 3D 모델: Tripo Studio로 텍스트에서 생성(HD v2.5), glTF(JSON, 데이터 내장)로 변환해 `*.gltf.json`으로 저장
-- 뷰어: three.js r128 + OrbitControls + GLTFLoader (CDN)
+- 뷰어: three.js r128 + OrbitControls + GLTFLoader (CDN). `viewer.html`은 모델만 크게 띄워 돌려 보는 전용 3D 뷰어(회전·확대·이동, 조명, 와이어프레임, 원화 비교)
 - 번호 마커를 누르면 카메라가 장면으로 이동하며 이야기를 보여 주고, 노을빛·달빛·무드 조명을 고를 수 있습니다.
 - 원화 이미지는 모두 퍼블릭 도메인입니다. 가격은 예시이며 결제 기능은 없습니다.
 

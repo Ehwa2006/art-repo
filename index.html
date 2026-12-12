@@ -34,7 +34,7 @@ html{scroll-padding-top:64px}
 </style>
 <header class="top"><div class="wrap">
 <a class="brand" href="#" aria-label="화경 처음으로"><span class="seal">畵</span>화경 디오라마</a>
-<nav><a href="#stage">3D 감상</a><a href="#collection">컬렉션</a><a href="#about">만드는 법</a></nav>
+<nav><a href="viewer.html">3D 뷰어</a><a href="#stage">3D 감상</a><a href="#collection">컬렉션</a><a href="#about">만드는 법</a></nav>
 <button class="cartbtn" id="cartOpen">담은 작품 <b id="cartCount">0</b></button>
 </div></header>
 
@@ -84,6 +84,7 @@ html{scroll-padding-top:64px}
 <button class="chip" data-mode="mood" aria-pressed="false">무드</button>
 <button class="chip r" id="spin" aria-pressed="true">자동 회전</button>
 <button class="chip" id="reset">처음 시점</button>
+<a class="chip" id="big" href="viewer.html" style="text-decoration:none;display:inline-flex;align-items:center">크게 보기</a>
 </div>
 </div>
 
@@ -550,12 +551,12 @@ function loop(){
 
 function select(k){
  if(!W[k]) return; cur=k; beat=-1; size=0; renderStory(); if(ok){ show(k); toggleSpin(true); }
- if(location.hash!=='#'+k) history.replaceState(null,'','#'+k);
+ if(location.hash!=='#'+k) history.replaceState(null,'','#'+k); $('#big').href='viewer.html#'+k;
 }
 const fromHash=()=>{ const h=location.hash.slice(1); if(W[h]&&h!==cur) select(h); };
 addEventListener('hashchange',fromHash);
 if(W[location.hash.slice(1)]) cur=location.hash.slice(1);
-renderStory(); renderCart();
+renderStory(); renderCart(); $('#big').href='viewer.html#'+cur;
 if(window.THREE) init3D(); else addEventListener('load',init3D);
 }
 </script>
